@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>For Zhixian (Bonu) • A Special Surprise</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        cn: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDF8F5',
+                        blush: '#FDE8EC',
+                        rosegold: '#D47A8A',
+                        plumink: '#241922',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* Base iPhone-friendly touch & viewport rules */
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #FDF8F5;
+            color: #241922;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            min-height: 100dvh;
+        }
+
+        /* GPU-accelerated smooth keyframe animations */
+        @keyframes floatLantern {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotate(-1.5deg);
+            }
+            50% {
+                transform: translate3d(0, -10px, 0) rotate(1.5deg);
+            }
+        }
+
+        @keyframes driftPetal {
+            0% {
+                transform: translate3d(0, -10%, 0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate3d(28px, 105dvh, 0) rotate(220deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(0, 0, 0) scale(1.06);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes floatWishUp {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.95);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, -190px, 0) scale(1.03);
+                opacity: 0;
+            }
+        }
+
+        .anim-lantern {
+            animation: floatLantern 4.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .anim-pulse {
+            animation: gentlePulse 2.4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .anim-enter {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+            will-change: transform, opacity;
+        }
+
+        .petal {
+            position: fixed;
+            top: -24px;
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 999px 0 999px 999px;
+            background: linear-gradient(135deg, #f9a8d4, #fda4af);
+            animation: driftPetal linear infinite;
+            will-change: transform, opacity;
+        }
+
+        /* 3D Flip Card styles */
+        .flip-perspective {
+            perspective: 1000px;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .flip-card.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Dedicated touch-action: none only on interactive canvases / bubble arena */
+        .touch-lock-none {
+            touch-action: none;
+        }
+
+        .wish-float-item {
+            animation: floatWishUp 3.6s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        /* Step visibility & smooth transition */
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.is-active {
+            display: block;
+            animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes bubuGentleFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(0, -8px, 0) scale(1.02);
+            }
+        }
+
+        .anim-bubu-spotlight {
+            animation: bubuGentleFloat 3.4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes fallKiss {
+            0% {
+                transform: translate3d(0, -24px, 0) rotate(-8deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, 230px, 0) rotate(12deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-blush selection:text-plumink">
+
+    <!-- Subtle Drifting Petals Layer -->
+    <div id="petals-layer" aria-hidden="true"></div>
+
+    <!-- Top Step Progress Header -->
+    <header id="main-header" class="sticky top-0 z-30 backdrop-blur-md bg-cream/90 border-b border-[#EAD6DC] transition-colors duration-500">
+        <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-rosegold font-bold">✦</span>
+                <span class="font-serif font-bold text-sm sm:text-base text-plumink">
+                    Zhixian <span class="text-rosegold font-sans text-xs font-semibold">(Bonu)</span>
+                </span>
+            </div>
+
+            <!-- Sequential Step Indicator -->
+            <div class="flex items-center gap-1.5 sm:gap-2" aria-label="Surprise progress steps">
+                <span id="step-pill-1" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rosegold text-white transition">1. Gate</span>
+                <span id="step-pill-2" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blush/70 text-plumink/60 transition">2. Games</span>
+                <span id="step-pill-3" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blush/70 text-plumink/60 transition">3. Letter</span>
+                <span id="step-pill-4" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blush/70 text-plumink/60 transition">4. Finale</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         STEP 1: WARM ANIMATED OPENING & "DO YOU LOVE ME?" GATE
+    ========================================================================== -->
+    <main id="step-1" class="step-panel is-active relative z-10 max-w-2xl mx-auto px-4 pt-7 pb-14">
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-10 shadow-[0_14px_40px_rgba(36,25,34,0.06)] text-center">
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush text-plumink text-xs font-bold tracking-wide mb-5">
+                <span>🌸</span>
+                <span>STEP 1 • FOR ZHIXIAN (<span class="font-cn">芷仙宝贝</span>)</span>
+            </div>
+
+            <!-- Animated SVG Lantern & Heart Scene (NO Idku.png on Step 1) -->
+            <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-5 anim-lantern">
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-sm" role="img" aria-label="Floating lanterns, glowing stars, and a heart">
+                    <defs>
+                        <linearGradient id="skyGlow" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FDE8EC" />
+                            <stop offset="55%" stop-color="#FDF8F5" />
+                            <stop offset="100%" stop-color="#FCE7D8" />
+                        </linearGradient>
+                        <linearGradient id="lanternWarm" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F497A8" />
+                            <stop offset="100%" stop-color="#D47A8A" />
+                        </linearGradient>
+                    </defs>
+
+                    <circle cx="110" cy="110" r="102" fill="url(#skyGlow)" stroke="#EBCFD6" stroke-width="2" />
+                    <circle cx="48" cy="54" r="2.5" fill="#D47A8A" />
+                    <circle cx="172" cy="48" r="3" fill="#E09F5A" />
+                    <circle cx="178" cy="146" r="2.5" fill="#D47A8A" />
+                    <circle cx="42" cy="150" r="2" fill="#E09F5A" />
+
+                    <g transform="translate(36, 46)">
+                        <line x1="20" y1="0" x2="20" y2="14" stroke="#9C5A68" stroke-width="2" stroke-linecap="round" />
+                        <rect x="6" y="14" width="28" height="36" rx="13" fill="url(#lanternWarm)" stroke="#B85D6E" stroke-width="1.5" />
+                        <rect x="11" y="11" width="18" height="4" rx="2" fill="#241922" />
+                        <rect x="11" y="49" width="18" height="4" rx="2" fill="#241922" />
+                        <line x1="20" y1="53" x2="20" y2="65" stroke="#D47A8A" stroke-width="2" stroke-linecap="round" />
+                    </g>
+
+                    <g transform="translate(144, 62)">
+                        <line x1="20" y1="0" x2="20" y2="12" stroke="#9C5A68" stroke-width="2" stroke-linecap="round" />
+                        <rect x="6" y="12" width="28" height="36" rx="13" fill="#F6C192" stroke="#D2915B" stroke-width="1.5" />
+                        <rect x="11" y="9" width="18" height="4" rx="2" fill="#241922" />
+                        <rect x="11" y="47" width="18" height="4" rx="2" fill="#241922" />
+                        <line x1="20" y1="51" x2="20" y2="62" stroke="#D2915B" stroke-width="2" stroke-linecap="round" />
+                    </g>
+
+                    <path
+                        d="M110 156 C110 156 66 127 66 96 C66 80 78 69 92 69 C101 69 107 74 110 80 C113 74 119 69 128 69 C142 69 154 80 154 96 C154 127 110 156 110 156 Z"
+                        fill="#D47A8A"
+                    />
+                </svg>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-plumink leading-tight mb-2">
+                Welcome, <span class="text-rosegold">Zhixian</span> (Bonu) ✨
+            </h1>
+            <p class="font-cn text-sm sm:text-base font-medium text-rosegold mb-5">
+                希望你今天很开心 (Xīwàng nǐ jīntiān hěn kāixīn) • 宝贝 💖
+            </p>
+
+            <!-- Fourth-Wall Break #1 -->
+            <div class="bg-cream border border-[#EBCFD6] rounded-2xl p-4 text-left mb-6">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-rosegold mb-1">
+                    Fourth-Wall Break • Phone Check
+                </p>
+                <p class="text-sm text-plumink/90 leading-relaxed">
+                    I see you holding your iPhone right there, <strong>Bonu</strong>! Before anything else unlocks, answer the question below honestly—and yes, I caught that tiny smirk, 宝贝. Muahh 💋
+                </p>
+            </div>
+
+            <!-- "Do You Love Me, Bonu?" Gate -->
+            <div class="border-t border-[#F2DFE5] pt-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rosegold">Step 1 Gate</span>
+                    <span id="g1-status" class="text-xs font-semibold px-3 py-1 rounded-full bg-cream text-plumink/80">
+                        Tap YES to unlock Step 2
+                    </span>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plumink mb-2">
+                    Do You Love Me, Bonu?
+                </h2>
+                <p id="g1-fourth-wall" class="text-xs sm:text-sm text-plumink/80 mb-5">
+                    Try tapping "No" if you dare—your thumb won't catch it easily! 😂
+                </p>
+
+                <div id="runaway-arena" class="relative min-h-[175px] rounded-2xl bg-blush/45 border border-dashed border-rosegold/50 flex flex-wrap items-center justify-center gap-4 p-5 overflow-hidden">
+                    <button
+                        id="btn-yes-forever"
+                        type="button"
+                        class="px-7 py-3.5 rounded-2xl bg-rosegold hover:bg-[#c36677] text-white font-extrabold text-base sm:text-lg shadow-md transition-transform duration-200 active:scale-95 z-10"
+                    >
+                        YES, Forever! ❤️
+                    </button>
+
+                    <button
+                        id="btn-no-dodge"
+                        type="button"
+                        class="px-5 py-3 rounded-2xl bg-white border border-[#EBCFD6] text-plumink font-bold text-sm shadow-sm transition-transform duration-200 z-20"
+                    >
+                        No 🙈
+                    </button>
+                </div>
+
+                <!-- Unlocked Only After Tapping YES -->
+                <div id="step1-unlock-box" class="hidden mt-6 p-5 rounded-2xl bg-blush/70 border border-rosegold/40 anim-enter">
+                    <p class="font-serif text-xl font-bold text-plumink mb-1">
+                        Yay!! Step 2 Is Now Unlocked, 宝贝! 🎉
+                    </p>
+                    <p class="text-xs sm:text-sm text-plumink/85 mb-4">
+                        Muahh 💋! Now let’s head to the games stage for Zhixian.
+                    </p>
+                    <button
+                        id="btn-go-step-2"
+                        type="button"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#241922] hover:bg-[#382735] text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95"
+                    >
+                        Go To Step 2: Games →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================================
+         STEP 2: INTERACTIVE GAMES STAGE (3 MINI-GAMES)
+    ========================================================================== -->
+    <section id="step-2" class="step-panel relative z-10 max-w-2xl mx-auto px-4 pt-7 pb-14 space-y-7">
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <button
+                    id="btn-back-to-1"
+                    type="button"
+                    class="px-3.5 py-1.5 rounded-xl bg-cream hover:bg-blush text-plumink text-xs font-bold border border-[#EBCFD6] transition"
+                >
+                    ← Back to Step 1
+                </button>
+                <span id="step2-overall-progress" class="text-xs font-extrabold px-3.5 py-1 rounded-full bg-blush text-plumink">
+                    0 / 3 Mini-Games Done
+                </span>
+            </div>
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold text-plumink mt-2">
+                Step 2: Three Fun Games For Bonu
+            </h1>
+            <p class="text-xs sm:text-sm text-plumink/80 mt-1">
+                Complete all three mini-games below to unlock your letter in Step 3, 宝贝.
+            </p>
+        </div>
+
+        <!-- MINI-GAME 1: POP 10 FLOATING HEART & MUAHH 💋 BUBBLES -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosegold">Game 1 of 3</span>
+                <span id="g2-counter" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blush text-plumink">
+                    0 / 10 Popped
+                </span>
+            </div>
+
+            <h2 class="font-serif text-2xl font-bold text-plumink mb-1">
+                Heart &amp; Muahh 💋 Bubble Catcher
+            </h2>
+            <p class="text-sm text-plumink/80 mb-3">
+                Tap 10 floating bubbles to fill Bonu’s love meter!
+            </p>
+
+            <div class="w-full h-3.5 rounded-full bg-cream border border-[#EBCFD6] overflow-hidden mb-3">
+                <div id="love-meter-bar" class="h-full bg-gradient-to-r from-rosegold to-[#F497A8] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <p id="g2-compliment" class="min-h-[36px] text-xs sm:text-sm font-semibold text-rosegold mb-3 flex items-center">
+                Tap any floating bubble below to see a sweet note for Zhixian...
+            </p>
+
+            <div id="bubble-arena" class="relative h-60 sm:h-68 rounded-2xl bg-gradient-to-b from-cream to-blush/50 border border-[#EBCFD6] overflow-hidden touch-lock-none select-none"></div>
+        </div>
+
+        <!-- MINI-GAME 2: GOLDEN FOIL SCRATCH CARD -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosegold">Game 2 of 3</span>
+                <span id="scratch-pct-label" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blush text-plumink">
+                    Scratch 0%
+                </span>
+            </div>
+
+            <h2 class="font-serif text-2xl font-bold text-plumink mb-1">
+                Golden Foil Scratch Card
+            </h2>
+            <p class="text-sm text-plumink/80 mb-4">
+                Rub your finger or mouse across the gold foil to unlock your VIP note.
+            </p>
+
+            <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-[#EBCFD6] select-none">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#FFF5F7] via-cream to-[#FDE8EC] flex flex-col items-center justify-center p-5 text-center">
+                    <span class="text-2xl mb-1">💖✨</span>
+                    <p class="font-serif text-xl sm:text-2xl font-bold text-plumink">
+                        VIP Note For Zhixian ("Bonu")
+                    </p>
+                    <p class="font-cn text-sm text-rosegold font-bold mt-1">
+                        你最棒 (Nǐ zuì bàng) • Muahh 💋
+                    </p>
+                    <p class="text-xs sm:text-sm text-plumink/80 mt-2 max-w-md">
+                        Officially certified as my favorite person, my 宝贝, and the best part of my day.
+                    </p>
+                </div>
+
+                <canvas id="scratch-canvas" class="relative z-10 w-full h-full block touch-lock-none cursor-grab"></canvas>
+            </div>
+        </div>
+
+        <!-- MINI-GAME 3: PICK OUR NEXT VIBE / MOOD SPARK TAP GAME -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosegold">Game 3 of 3</span>
+                <span id="vibe-status-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blush text-plumink">
+                    Pick 2 Vibes
+                </span>
+            </div>
+
+            <h2 class="font-serif text-2xl font-bold text-plumink mb-1">
+                Pick Our Next Vibe Spark
+            </h2>
+            <p class="text-sm text-plumink/80 mb-4">
+                Tap any 2 moods or plans you feel like doing next, Zhixian:
+            </p>
+
+            <div id="vibe-options-grid" class="grid grid-cols-2 gap-3">
+                <button type="button" data-vibe="Cozy Late-Night Chat & Laughs" class="vibe-btn p-3.5 rounded-2xl bg-cream hover:bg-blush/70 border border-[#EBCFD6] text-left transition active:scale-95">
+                    <span class="text-lg block mb-1">🌙</span>
+                    <span class="text-xs sm:text-sm font-bold text-plumink block">Cozy Late-Night Chat</span>
+                </button>
+                <button type="button" data-vibe="Sweet Treats & Fun Snacks" class="vibe-btn p-3.5 rounded-2xl bg-cream hover:bg-blush/70 border border-[#EBCFD6] text-left transition active:scale-95">
+                    <span class="text-lg block mb-1">🧋</span>
+                    <span class="text-xs sm:text-sm font-bold text-plumink block">Sweet Treats &amp; Snacks</span>
+                </button>
+                <button type="button" data-vibe="Silly Voice Notes & Jokes" class="vibe-btn p-3.5 rounded-2xl bg-cream hover:bg-blush/70 border border-[#EBCFD6] text-left transition active:scale-95">
+                    <span class="text-lg block mb-1">😂</span>
+                    <span class="text-xs sm:text-sm font-bold text-plumink block">Silly Jokes &amp; Laughs</span>
+                </button>
+                <button type="button" data-vibe="Stargazing & Peaceful Chill" class="vibe-btn p-3.5 rounded-2xl bg-cream hover:bg-blush/70 border border-[#EBCFD6] text-left transition active:scale-95">
+                    <span class="text-lg block mb-1">✨</span>
+                    <span class="text-xs sm:text-sm font-bold text-plumink block">Peaceful Chill Vibes</span>
+                </button>
+            </div>
+
+            <p id="vibe-feedback" class="mt-3.5 text-xs sm:text-sm font-semibold text-rosegold min-h-[22px]"></p>
+        </div>
+
+        <!-- Advance to Step 3 -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 text-center shadow-sm">
+            <p id="step3-gate-msg" class="text-xs sm:text-sm text-plumink/80 mb-4">
+                Finish the 3 mini-games above to unlock Step 3 (or tap below whenever you're ready).
+            </p>
+            <button
+                id="btn-go-step-3"
+                type="button"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rosegold hover:bg-[#c36677] text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95"
+            >
+                Continue to Letter →
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 3: HEARTFELT LOVE LETTER, FLIP CARDS & "OPEN WHEN..." NOTES
+    ========================================================================== -->
+    <section id="step-3" class="step-panel relative z-10 max-w-2xl mx-auto px-4 pt-7 pb-14 space-y-8">
+        <div class="flex items-center justify-between gap-2">
+            <button
+                id="btn-back-to-2"
+                type="button"
+                class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-blush text-plumink text-xs font-bold border border-[#EBCFD6] transition"
+            >
+                ← Back to Step 2
+            </button>
+            <span class="text-xs font-extrabold px-3.5 py-1 rounded-full bg-blush text-plumink">
+                STEP 3 • LETTER &amp; CARDS
+            </span>
+        </div>
+
+        <!-- Long, Natural, Slightly Silly Boyfriend Letter to Zhixian ("Bonu") -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-10 shadow-[0_14px_40px_rgba(36,25,34,0.06)]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#F2DFE5]">
+                <div>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-rosegold">From Your Silly Boyfriend</p>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-bold text-plumink mt-1">
+                        For Zhixian (Bonu)
+                    </h1>
+                </div>
+                <button
+                    id="btn-toggle-edit-letter"
+                    type="button"
+                    class="px-4 py-2 rounded-xl bg-blush hover:bg-[#fbd4dc] text-plumink text-xs sm:text-sm font-bold transition active:scale-95"
+                >
+                    Edit Letter ✏️
+                </button>
+            </div>
+
+            <div id="letter-display-box" class="space-y-4 text-sm sm:text-base leading-relaxed text-plumink/90">
+                <p>Hey Zhixian, my sweet Bonu,</p>
+                <p>
+                    I know you get mad at me sometimes, and I also know you love me even more than that—and you take care of me, support me, and stick by me. Thank you so much for being there like that and for spending your time with me.
+                </p>
+                <p>
+                    I know I’m not always the best, and sometimes I annoy you or go a little past the limit, hehe—but I love you more than anything, and seriously, nobody else could ever love you as much as I do 😤. I’m telling the truth, hmphh 😤. You’re genuinely the best gift nature ever gave me, and I feel so lucky and happy to have a girlfriend like you. Thank you for putting up with someone like me, baby hehe. Always love u.
+                </p>
+                <p class="font-bold text-plumink pt-1">
+                    Muahh 💋
+                </p>
+            </div>
+
+            <div id="letter-edit-box" class="hidden space-y-3">
+                <label for="letter-textarea" class="block text-xs font-bold uppercase tracking-wider text-rosegold">
+                    Edit Letter For Zhixian ("Bonu")
+                </label>
+                <textarea
+                    id="letter-textarea"
+                    rows="12"
+                    class="w-full rounded-2xl border border-[#EBCFD6] bg-cream p-4 text-sm sm:text-base leading-relaxed text-plumink focus:outline-none focus:ring-2 focus:ring-rosegold"
+                ></textarea>
+                <div class="flex items-center justify-end gap-2">
+                    <button
+                        id="btn-cancel-letter"
+                        type="button"
+                        class="px-4 py-2 rounded-xl bg-cream border border-[#EBCFD6] text-plumink text-xs sm:text-sm font-bold"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        id="btn-save-letter"
+                        type="button"
+                        class="px-5 py-2 rounded-xl bg-rosegold hover:bg-[#c36677] text-white text-xs sm:text-sm font-bold shadow-sm"
+                    >
+                        Save Changes ✓
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive 3D Flip Cards ("Why You're My Favorite") -->
+        <div>
+            <div class="text-center mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosegold">Tap Each Card To Flip</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plumink mt-1">
+                    Why You’re My Favorite
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flip-card flip-perspective h-44 cursor-pointer" tabindex="0" role="button" aria-label="Flip card about your sweet smile">
+                    <div class="flip-inner">
+                        <div class="flip-face bg-white border border-[#EBCFD6] p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="text-3xl mb-2">🌸</span>
+                            <p class="font-serif font-bold text-lg text-plumink">Your Sweet Smile</p>
+                            <p class="text-xs text-rosegold font-semibold mt-1">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-face flip-back bg-rosegold text-white p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                            <p class="text-sm leading-relaxed font-medium">
+                                Even when you try to act cool, your smile is still my favorite view ever, Bonu. Muahh 💋
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card flip-perspective h-44 cursor-pointer" tabindex="0" role="button" aria-label="Flip card about our silly moments">
+                    <div class="flip-inner">
+                        <div class="flip-face bg-white border border-[#EBCFD6] p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="text-3xl mb-2">✨</span>
+                            <p class="font-serif font-bold text-lg text-plumink">Our Silly Moments</p>
+                            <p class="text-xs text-rosegold font-semibold mt-1">Tap to flip ↻</p>
+                        </div>
+                        <div class="flip-face flip-back bg-[#241922] text-cream p-5 flex flex-col items-center justify-center text-center shadow-sm">
+                            <p class="text-sm leading-relaxed font-medium">
+                                Trading random thoughts and laughing over small things with you never gets old, 宝贝.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- "Open When..." Emotional Notes -->
+        <div>
+            <div class="text-center mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosegold">Whenever You Need Them</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plumink mt-1">
+                    “Open When…” Notes For Bonu
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <button type="button" data-open-when="0" class="open-when-btn text-left p-5 rounded-2xl bg-white border border-[#EBCFD6] hover:border-rosegold transition shadow-sm">
+                    <span class="text-2xl block mb-1.5">🌙</span>
+                    <span class="font-bold text-plumink block text-sm sm:text-base">Open when you miss me</span>
+                    <span class="text-xs text-rosegold font-medium">Tap to read note →</span>
+                </button>
+
+                <button type="button" data-open-when="1" class="open-when-btn text-left p-5 rounded-2xl bg-white border border-[#EBCFD6] hover:border-rosegold transition shadow-sm">
+                    <span class="text-2xl block mb-1.5">☕</span>
+                    <span class="font-bold text-plumink block text-sm sm:text-base">Open when you had a long day</span>
+                    <span class="text-xs text-rosegold font-medium">Tap to read note →</span>
+                </button>
+
+                <button type="button" data-open-when="2" class="open-when-btn text-left p-5 rounded-2xl bg-white border border-[#EBCFD6] hover:border-rosegold transition shadow-sm">
+                    <span class="text-2xl block mb-1.5">😊</span>
+                    <span class="font-bold text-plumink block text-sm sm:text-base">Open when you want to smile</span>
+                    <span class="text-xs text-rosegold font-medium">Tap to read note →</span>
+                </button>
+
+                <button type="button" data-open-when="3" class="open-when-btn text-left p-5 rounded-2xl bg-white border border-[#EBCFD6] hover:border-rosegold transition shadow-sm">
+                    <span class="text-2xl block mb-1.5">💖</span>
+                    <span class="font-bold text-plumink block text-sm sm:text-base">Open when you want a reminder</span>
+                    <span class="text-xs text-rosegold font-medium">Tap to read note →</span>
+                </button>
+            </div>
+
+            <div id="open-when-viewer" class="hidden mt-4 p-5 sm:p-6 rounded-2xl bg-blush/70 border border-rosegold/40 text-plumink anim-enter">
+                <div class="flex items-start justify-between gap-3 mb-2">
+                    <h3 id="open-when-title" class="font-serif text-lg sm:text-xl font-bold text-plumink"></h3>
+                    <button id="btn-close-open-when" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 text-plumink">
+                        Close ✕
+                    </button>
+                </div>
+                <p id="open-when-body" class="text-sm sm:text-base leading-relaxed text-plumink/90"></p>
+            </div>
+        </div>
+
+        <!-- Prominent Button to Step 4 -->
+        <div class="bg-white/95 border border-[#EBCFD6] rounded-[2rem] p-6 sm:p-8 text-center shadow-sm">
+            <p class="text-xs sm:text-sm text-plumink/80 mb-4">
+                Ready for the pitch-black cinema finale at the end, Zhixian?
+            </p>
+            <button
+                id="btn-go-step-4"
+                type="button"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#000000] hover:bg-[#19151c] text-white font-extrabold text-sm sm:text-base shadow-lg transition active:scale-95"
+            >
+                Enter Final Surprise →
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 4: PITCH-BLACK (#000000) CINEMA FINALE ("IDKU — OUR BUBU")
+    ========================================================================== -->
+    <section id="step-4" class="step-panel relative z-10 min-h-[calc(100dvh-56px)] bg-[#000000] text-white px-4 pt-6 pb-16 overflow-hidden">
+
+        <!-- Celebratory Fireworks & Stars Canvas -->
+        <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+            <div class="flex items-center justify-between gap-2">
+                <button
+                    id="btn-back-to-3"
+                    type="button"
+                    class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition"
+                >
+                    ← Back to Step 3
+                </button>
+                <span class="text-xs font-extrabold px-3.5 py-1 rounded-full bg-white/10 text-rose-200">
+                    STEP 4 • PITCH-BLACK FINALE
+                </span>
+            </div>
+
+            <!-- Spotlight Card for Idku.png ("Idku — Our Bubu") -->
+            <div class="rounded-[2rem] bg-[#09070a]/90 border border-white/10 p-6 sm:p-9 text-center shadow-2xl">
+                <p class="text-[11px] font-extrabold uppercase tracking-widest text-rose-300 mb-4">
+                    Fourth-Wall Break • Lights Out For Bonu ✨
+                </p>
+
+                <div class="max-w-xs mx-auto mb-5 anim-bubu-spotlight">
+                    <div class="rounded-3xl p-1.5 bg-gradient-to-tr from-rosegold via-amber-300 to-rose-400 shadow-lg">
+                        <div class="rounded-[1.35rem] overflow-hidden bg-[#140d14] aspect-square flex items-center justify-center">
+                            <img
+                                id="idku-bubu-img"
+                                src="Idku.png"
+                                alt="Idku — Our Bubu"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-white">
+                    Idku — Our Bubu
+                </h1>
+                <p class="text-xs sm:text-sm text-rose-200/90 mt-1.5">
+                    Sending extra good vibes to Zhixian ("Bonu") • 宝贝 💖
+                </p>
+
+                <!-- Giant Hug Counter & Fireworks Burst -->
+                <div class="mt-6 pt-6 border-t border-white/10">
+                    <p id="hug-counter-display" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4">
+                        0 Giant Hugs &amp; Muahh 💋
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button
+                            id="btn-send-hug"
+                            type="button"
+                            class="px-6 py-3.5 rounded-2xl bg-rosegold hover:bg-[#c36677] text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95 anim-pulse"
+                        >
+                            Send Giant Hug &amp; Muahh 💋
+                        </button>
+                        <button
+                            id="btn-burst-fireworks"
+                            type="button"
+                            class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition active:scale-95"
+                        >
+                            Fireworks Burst ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Finale Game: Catch Falling "Muahh 💋" Rain -->
+            <div class="rounded-[2rem] bg-[#09070a]/90 border border-white/10 p-6 sm:p-8 shadow-xl">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-white">
+                        Catch Falling “Muahh 💋” Rain
+                    </h2>
+                    <span id="kiss-rain-score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rosegold/30 text-rose-200">
+                        Caught: 0 💋
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-white/75 mb-4">
+                    Tap the falling 💋 kisses before they disappear into the dark, Bonu!
+                </p>
+                <div id="kiss-rain-arena" class="relative h-56 rounded-2xl bg-black/80 border border-white/15 overflow-hidden touch-lock-none select-none"></div>
+            </div>
+
+            <!-- Starry Wishing Sky Input -->
+            <div class="rounded-[2rem] bg-[#09070a]/90 border border-white/10 p-6 sm:p-8 shadow-xl">
+                <label for="wish-input" class="block text-xs font-extrabold uppercase tracking-wider text-rose-200 mb-2">
+                    Starry Wishing Sky For Zhixian ✨
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                        id="wish-input"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Write a wish into the night sky, Bonu..."
+                        class="flex-1 rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-rosegold"
+                    />
+                    <button
+                        id="btn-launch-wish"
+                        type="button"
+                        class="px-5 py-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-[#1a1118] font-extrabold text-sm transition active:scale-95 shrink-0"
+                    >
+                        Launch Wish 🌟
+                    </button>
+                </div>
+
+                <div id="wishes-sky-area" class="relative h-40 mt-4 rounded-xl bg-black/75 border border-white/10 overflow-hidden flex items-end p-3">
+                    <span class="text-xs text-white/40 pointer-events-none">
+                        Your wishes float upward into the starry sky...
+                    </span>
+                </div>
+            </div>
+
+            <!-- Replay From Step 1 -->
+            <div class="pt-2 text-center">
+                <button
+                    id="btn-replay-step-1"
+                    type="button"
+                    class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/15 transition active:scale-95"
+                >
+                    ↺ Replay From Step 1
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * Sequential 4-Step Surprise Controller for Zhixian ("Bonu")
+         * Manages active page visibility, step indicator pills, and smooth iPhone touch interactions.
+         */
+        let currentActiveStep = 1;
+        let onEnterStep4Callback = null;
+        let onLeaveStep4Callback = null;
+
+        function goToStep(stepNumber) {
+            const target = Math.min(4, Math.max(1, Number(stepNumber) || 1));
+            const panels = [1, 2, 3, 4].map((n) => document.getElementById(`step-${n}`));
+            const header = document.getElementById('main-header');
+
+            panels.forEach((panel, idx) => {
+                if (!panel) return;
+                if (idx + 1 === target) {
+                    panel.classList.add('is-active');
+                } else {
+                    panel.classList.remove('is-active');
+                }
+            });
+
+            [1, 2, 3, 4].forEach((n) => {
+                const pill = document.getElementById(`step-pill-${n}`);
+                if (!pill) return;
+                if (n === target) {
+                    pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rosegold text-white transition';
+                } else if (n < target) {
+                    pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-blush text-plumink transition';
+                } else {
+                    pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-blush/60 text-plumink/55 transition';
+                }
+            });
+
+            if (header) {
+                if (target === 4) {
+                    header.className = 'sticky top-0 z-30 backdrop-blur-md bg-black/90 border-b border-white/10 transition-colors duration-500';
+                    const brandSpan = header.querySelector('.font-serif');
+                    if (brandSpan) brandSpan.className = 'font-serif font-bold text-sm sm:text-base text-white';
+                } else {
+                    header.className = 'sticky top-0 z-30 backdrop-blur-md bg-cream/90 border-b border-[#EAD6DC] transition-colors duration-500';
+                    const brandSpan = header.querySelector('.font-serif');
+                    if (brandSpan) brandSpan.className = 'font-serif font-bold text-sm sm:text-base text-plumink';
+                }
+            }
+
+            if (currentActiveStep === 4 && target !== 4 && typeof onLeaveStep4Callback === 'function') {
+                onLeaveStep4Callback();
+            }
+            if (target === 4 && typeof onEnterStep4Callback === 'function') {
+                onEnterStep4Callback();
+            }
+
+            currentActiveStep = target;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                initDriftingPetals();
+                initStepNavigation();
+                initStep1Gate();
+                initStep2Games();
+                initStep3LetterAndCards();
+                initStep4Finale();
+            } catch (err) {
+                console.error('Error initializing surprise app:', err);
+            }
+        });
+
+        function initStepNavigation() {
+            const backTo1 = document.getElementById('btn-back-to-1');
+            const goTo3 = document.getElementById('btn-go-step-3');
+            const backTo2 = document.getElementById('btn-back-to-2');
+            const goTo4 = document.getElementById('btn-go-step-4');
+            const backTo3 = document.getElementById('btn-back-to-3');
+            const replay1 = document.getElementById('btn-replay-step-1');
+
+            if (backTo1) backTo1.addEventListener('click', () => goToStep(1));
+            if (goTo3) goTo3.addEventListener('click', () => goToStep(3));
+            if (backTo2) backTo2.addEventListener('click', () => goToStep(2));
+            if (goTo4) goTo4.addEventListener('click', () => goToStep(4));
+            if (backTo3) backTo3.addEventListener('click', () => goToStep(3));
+            if (replay1) replay1.addEventListener('click', () => goToStep(1));
+        }
+
+        function initDriftingPetals() {
+            const layer = document.getElementById('petals-layer');
+            if (!layer) return;
+
+            const count = window.innerWidth < 640 ? 8 : 13;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'petal';
+                const size = 9 + (i % 4) * 3;
+                el.style.width = `${size}px`;
+                el.style.height = `${Math.round(size * 0.72)}px`;
+                el.style.left = `${(i * 100) / count + 2}%`;
+                el.style.animationDuration = `${9 + (i % 5) * 2.2}s`;
+                el.style.animationDelay = `${(i % 6) * -1.8}s`;
+                layer.appendChild(el);
+            }
+        }
+
+        /* -------------------------------------------------------------------------
+           STEP 1: Runaway "No" Button + Unlock Step 2 on "YES, Forever! ❤️"
+        ------------------------------------------------------------------------- */
+        function initStep1Gate() {
+            const arena = document.getElementById('runaway-arena');
+            const noBtn = document.getElementById('btn-no-dodge');
+            const yesBtn = document.getElementById('btn-yes-forever');
+            const fourthWall = document.getElementById('g1-fourth-wall');
+            const statusPill = document.getElementById('g1-status');
+            const unlockBox = document.getElementById('step1-unlock-box');
+            const goStep2Btn = document.getElementById('btn-go-step-2');
+
+            if (!arena || !noBtn || !yesBtn) return;
+
+            const excuses = [
+                'Too slow, Zhixian! 😂',
+                'Nope, that button is shy, 宝贝! 🙈',
+                'Tap YES instead, Bonu! ✨',
+                'Nice try! Muahh 💋',
+                'Dodged your thumb again! 😜',
+            ];
+
+            let dodgeCount = 0;
+            let yesScale = 1;
+
+            const dodgeHandler = (e) => {
+                if (e && e.cancelable) e.preventDefault();
+                dodgeCount += 1;
+                yesScale = Math.min(1.36, 1 + dodgeCount * 0.05);
+                yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
+
+                const arenaRect = arena.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const pad = 12;
+
+                const maxX = Math.max(pad, arenaRect.width - btnRect.width - pad);
+                const maxY = Math.max(pad, arenaRect.height - btnRect.height - pad);
+
+                const nextX = pad + Math.random() * Math.max(0, maxX - pad);
+                const nextY = pad + Math.random() * Math.max(0, maxY - pad);
+
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${Math.round(nextX)}px`;
+                noBtn.style.top = `${Math.round(nextY)}px`;
+                noBtn.textContent = excuses[dodgeCount % excuses.length];
+
+                if (fourthWall) {
+                    fourthWall.textContent = `Caught your thumb trying to hit "No" (${dodgeCount}x), Bonu! Good thing YES is right next door 😂`;
+                }
+            };
+
+            noBtn.addEventListener('pointerenter', dodgeHandler);
+            noBtn.addEventListener('touchstart', dodgeHandler, { passive: false });
+            noBtn.addEventListener('click', dodgeHandler);
+
+            yesBtn.addEventListener('click', () => {
+                noBtn.style.display = 'none';
+                yesBtn.style.transform = 'scale(1.05)';
+                yesBtn.textContent = 'Best Answer Ever! ❤️ Muahh 💋';
+                if (statusPill) {
+                    statusPill.textContent = 'Unlocked ✓';
+                    statusPill.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-rosegold text-white';
+                }
+                if (fourthWall) {
+                    fourthWall.textContent = 'Aha! I knew you would say YES, 宝贝! Step 2 is ready for you.';
+                }
+                if (unlockBox) unlockBox.classList.remove('hidden');
+            });
+
+            if (goStep2Btn) {
+                goStep2Btn.addEventListener('click', () => goToStep(2));
+            }
+        }
+
+        /* -------------------------------------------------------------------------
+           STEP 2: Three Touch-Friendly Mini-Games + Completion Tracker
+        ------------------------------------------------------------------------- */
+        function initStep2Games() {
+            const overallPill = document.getElementById('step2-overall-progress');
+            const gateMsg = document.getElementById('step3-gate-msg');
+
+            let done1 = false;
+            let done2 = false;
+            let done3 = false;
+
+            function syncStep2Progress() {
+                const count = (done1 ? 1 : 0) + (done2 ? 1 : 0) + (done3 ? 1 : 0);
+                if (overallPill) {
+                    overallPill.textContent = `${count} / 3 Mini-Games Done`;
+                    if (count === 3) {
+                        overallPill.className = 'text-xs font-extrabold px-3.5 py-1 rounded-full bg-rosegold text-white';
+                    }
+                }
+                if (gateMsg && count === 3) {
+                    gateMsg.textContent = 'All 3 mini-games completed! Tap below to read your letter in Step 3, Bonu 💖';
+                }
+            }
+
+            // 2.1 Heart & Muahh Bubble Catcher
+            const arena = document.getElementById('bubble-arena');
+            const counterEl = document.getElementById('g2-counter');
+            const barEl = document.getElementById('love-meter-bar');
+            const complimentEl = document.getElementById('g2-compliment');
+
+            if (arena && counterEl && barEl && complimentEl) {
+                const compliments = [
+                    '1/10: Bonu, your laugh brightens everything! 😊',
+                    '2/10: Big Muahh 💋 sent straight to Zhixian!',
+                    '3/10: You make talking so easy and fun, 宝贝!',
+                    '4/10: Every silly moment with you counts ✨',
+                    '5/10: Halfway there! Keep popping, Bonu 💖',
+                    '6/10: Thank you for being so sweet and real 🌸',
+                    '7/10: Almost full! Love meter climbing 💕',
+                    '8/10: Two more bubbles to 100%, Zhixian!',
+                    '9/10: One last bubble for 100%! 🌟',
+                    '10/10: 100% FULL! Muahh 💋❤️',
+                ];
+
+                let popped = 0;
+                const target = 10;
+
+                function spawnBubble() {
+                    if (!arena.isConnected) return;
+                    const bubble = document.createElement('button');
+                    bubble.type = 'button';
+
+                    const size = window.innerWidth < 640 ? 48 : 54;
+                    const arenaW = Math.max(120, arena.clientWidth || 300);
+                    const arenaH = Math.max(170, arena.clientHeight || 240);
+                    const startX = Math.random() * Math.max(10, arenaW - size - 12) + 6;
+                    const startY = arenaH - size - 6;
+                    const duration = 3500 + Math.random() * 1700;
+                    const symbols = ['💖', '💋', '🌸', '✨', '🥰'];
+
+                    bubble.textContent = symbols[popped % symbols.length];
+                    bubble.setAttribute('aria-label', 'Pop love bubble');
+                    bubble.style.cssText = `
+                        position: absolute;
+                        left: ${Math.round(startX)}px;
+                        top: ${Math.round(startY)}px;
+                        width: ${size}px;
+                        height: ${size}px;
+                        border-radius: 9999px;
+                        background: rgba(255, 255, 255, 0.94);
+                        border: 1.5px solid #D47A8A;
+                        box-shadow: 0 6px 16px rgba(212, 122, 138, 0.22);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.25rem;
+                        cursor: pointer;
+                        transform: translate3d(0, 0, 0);
+                        transition: transform ${duration}ms linear, opacity 220ms ease;
+                        will-change: transform, opacity;
+                    `;
+
+                    bubble.addEventListener('pointerdown', (e) => {
+                        if (e && e.cancelable) e.preventDefault();
+                        if (bubble.dataset.popped === '1') return;
+                        bubble.dataset.popped = '1';
+
+                        if (popped < target) {
+                            popped += 1;
+                            const pct = Math.round((popped / target) * 100);
+                            counterEl.textContent = `${popped} / ${target} Popped`;
+                            barEl.style.width = `${pct}%`;
+                            complimentEl.textContent = compliments[popped - 1];
+                            if (popped >= target && !done1) {
+                                done1 = true;
+                                syncStep2Progress();
+                            }
+                        }
+
+                        bubble.style.opacity = '0';
+                        setTimeout(() => bubble.remove(), 170);
+                    });
+
+                    arena.appendChild(bubble);
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            bubble.style.transform = `translate3d(0, -${Math.max(110, arenaH - 20)}px, 0)`;
+                        });
+                    });
+
+                    setTimeout(() => {
+                        if (bubble.isConnected) bubble.remove();
+                    }, duration + 120);
+                }
+
+                spawnBubble();
+                setTimeout(spawnBubble, 500);
+                setInterval(spawnBubble, 900);
+            }
+
+            // 2.2 Golden Foil Scratch Card
+            const canvas = document.getElementById('scratch-canvas');
+            const pctLabel = document.getElementById('scratch-pct-label');
+            if (canvas && pctLabel) {
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                if (ctx) {
+                    let isDrawing = false;
+                    let lastPt = null;
+                    let revealed = false;
+
+                    function paintFoil() {
+                        const parent = canvas.parentElement;
+                        if (!parent) return;
+                        const rect = parent.getBoundingClientRect();
+                        if (rect.width < 10 || rect.height < 10) return;
+
+                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        canvas.width = Math.round(rect.width * dpr);
+                        canvas.height = Math.round(rect.height * dpr);
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+                        grad.addColorStop(0, '#E8B978');
+                        grad.addColorStop(0.5, '#F6D59F');
+                        grad.addColorStop(1, '#CFA063');
+
+                        ctx.globalCompositeOperation = 'source-over';
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(0, 0, rect.width, rect.height);
+
+                        ctx.fillStyle = '#4A2C18';
+                        ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Scratch Here, Bonu ✨', rect.width / 2, rect.height / 2 - 6);
+
+                        ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+                        ctx.fillText('Slide finger or mouse to reveal', rect.width / 2, rect.height / 2 + 16);
+                    }
+
+                    function getPos(e) {
+                        const rect = canvas.getBoundingClientRect();
+                        const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+                        const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+                        return { x: clientX - rect.left, y: clientY - rect.top };
+                    }
+
+                    function scratchAt(pt) {
+                        if (!pt) return;
+                        ctx.globalCompositeOperation = 'destination-out';
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.lineWidth = 34;
+
+                        ctx.beginPath();
+                        if (lastPt) {
+                            ctx.moveTo(lastPt.x, lastPt.y);
+                            ctx.lineTo(pt.x, pt.y);
+                        } else {
+                            ctx.moveTo(pt.x, pt.y);
+                            ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+                        }
+                        ctx.stroke();
+                        lastPt = pt;
+                    }
+
+                    function updateProgress() {
+                        if (revealed) return;
+                        try {
+                            const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                            let transparent = 0;
+                            let total = 0;
+                            for (let i = 3; i < img.length; i += 64) {
+                                total += 1;
+                                if (img[i] < 128) transparent += 1;
+                            }
+                            const pct = total > 0 ? Math.min(100, Math.round((transparent / total) * 100)) : 0;
+                            pctLabel.textContent = `Scratch ${pct}%`;
+
+                            if (pct >= 42) {
+                                revealed = true;
+                                canvas.style.transition = 'opacity 320ms ease';
+                                canvas.style.opacity = '0';
+                                setTimeout(() => {
+                                    canvas.style.pointerEvents = 'none';
+                                }, 330);
+                                pctLabel.textContent = 'Revealed ✓';
+                                if (!done2) {
+                                    done2 = true;
+                                    syncStep2Progress();
+                                }
+                            }
+                        } catch (_) {
+                            // Ignore pixel read errors
+                        }
+                    }
+
+                    const step2Btn = document.getElementById('btn-go-step-2');
+                    if (step2Btn) {
+                        step2Btn.addEventListener('click', () => {
+                            goToStep(2);
+                            setTimeout(() => {
+                                if (!revealed) paintFoil();
+                            }, 80);
+                        });
+                    }
+
+                    paintFoil();
+                    canvas.addEventListener('pointerdown', (e) => {
+                        isDrawing = true;
+                        lastPt = getPos(e);
+                        scratchAt(lastPt);
+                    });
+                    canvas.addEventListener('pointermove', (e) => {
+                        if (!isDrawing) return;
+                        scratchAt(getPos(e));
+                        updateProgress();
+                    });
+                    window.addEventListener('pointerup', () => {
+                        isDrawing = false;
+                        lastPt = null;
+                    });
+                    window.addEventListener('resize', () => {
+                        if (!revealed) paintFoil();
+                    });
+                }
+            }
+
+            // 2.3 Pick Our Next Vibe Spark Tap Game
+            const vibeButtons = document.querySelectorAll('.vibe-btn');
+            const vibePill = document.getElementById('vibe-status-pill');
+            const vibeFeedback = document.getElementById('vibe-feedback');
+            const chosenVibes = new Set();
+
+            vibeButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const label = btn.getAttribute('data-vibe') || '';
+                    if (chosenVibes.has(label)) {
+                        chosenVibes.delete(label);
+                        btn.classList.remove('border-rosegold', 'bg-blush');
+                        btn.classList.add('border-[#EBCFD6]', 'bg-cream');
+                    } else if (chosenVibes.size < 2) {
+                        chosenVibes.add(label);
+                        btn.classList.remove('border-[#EBCFD6]', 'bg-cream');
+                        btn.classList.add('border-rosegold', 'bg-blush');
+                    }
+
+                    if (vibePill) {
+                        vibePill.textContent = `${chosenVibes.size} / 2 Picked`;
+                    }
+                    if (vibeFeedback) {
+                        if (chosenVibes.size === 0) {
+                            vibeFeedback.textContent = '';
+                        } else {
+                            vibeFeedback.textContent = `Picked for Bonu: ${Array.from(chosenVibes).join(' + ')} • Muahh 💋`;
+                        }
+                    }
+
+                    if (chosenVibes.size >= 2 && !done3) {
+                        done3 = true;
+                        syncStep2Progress();
+                    }
+                });
+            });
+        }
+
+        /* -------------------------------------------------------------------------
+           STEP 3: Letter Editor, 3D Flip Cards & "Open When..." Notes
+        ------------------------------------------------------------------------- */
+        function initStep3LetterAndCards() {
+            const displayBox = document.getElementById('letter-display-box');
+            const editBox = document.getElementById('letter-edit-box');
+            const textarea = document.getElementById('letter-textarea');
+            const editBtn = document.getElementById('btn-toggle-edit-letter');
+            const cancelBtn = document.getElementById('btn-cancel-letter');
+            const saveBtn = document.getElementById('btn-save-letter');
+
+            const STORAGE_KEY = 'zhixian_bonu_step3_letter_v1';
+
+            function getFormattedParagraphsText() {
+                if (!displayBox) return '';
+                return Array.from(displayBox.querySelectorAll('p'))
+                    .map((p) => p.textContent.trim())
+                    .join('\n\n');
+            }
+
+            function applyTextToDisplay(rawText) {
+                if (!displayBox) return;
+                const parts = rawText
+                    .split(/\n\s*\n/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                if (!parts.length) return;
+                displayBox.innerHTML = '';
+                parts.forEach((part, idx) => {
+                    const p = document.createElement('p');
+                    p.textContent = part;
+                    if (idx === parts.length - 1) {
+                        p.className = 'font-bold text-plumink pt-1';
+                    }
+                    displayBox.appendChild(p);
+                });
+            }
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved && saved.trim()) applyTextToDisplay(saved);
+            } catch (_) {
+                // Ignore storage errors
+            }
+
+            if (editBtn && displayBox && editBox && textarea) {
+                editBtn.addEventListener('click', () => {
+                    textarea.value = getFormattedParagraphsText();
+                    displayBox.classList.add('hidden');
+                    editBox.classList.remove('hidden');
+                    editBtn.classList.add('hidden');
+                });
+            }
+
+            if (cancelBtn && displayBox && editBox && editBtn) {
+                cancelBtn.addEventListener('click', () => {
+                    editBox.classList.add('hidden');
+                    displayBox.classList.remove('hidden');
+                    editBtn.classList.remove('hidden');
+                });
+            }
+
+            if (saveBtn && textarea && displayBox && editBox && editBtn) {
+                saveBtn.addEventListener('click', () => {
+                    const updated = textarea.value.trim();
+                    if (updated) {
+                        applyTextToDisplay(updated);
+                        try {
+                            localStorage.setItem(STORAGE_KEY, updated);
+                        } catch (_) {
+                            // Ignore storage errors
+                        }
+                    }
+                    editBox.classList.add('hidden');
+                    displayBox.classList.remove('hidden');
+                    editBtn.classList.remove('hidden');
+                });
+            }
+
+            document.querySelectorAll('.flip-card').forEach((card) => {
+                card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.classList.toggle('is-flipped');
+                    }
+                });
+            });
+
+            const notes = [
+                {
+                    title: 'When You Miss Me, Bonu 🌙',
+                    body: 'Picture me sending a big hug across the screen to you, Zhixian. You’re always on my mind, 宝贝—message me whenever you want! Muahh 💋',
+                },
+                {
+                    title: 'When You Had a Long Day ☕',
+                    body: 'Take a breath and let yourself relax, Zhixian. You did great today, and your silly boyfriend is right here cheering for you.',
+                },
+                {
+                    title: 'When You Want to Smile 😊',
+                    body: 'Here’s your reminder that you’re super cute, fun to talk to, and my favorite person to tease a little. Muahh 💋',
+                },
+                {
+                    title: 'When You Want a Reminder 💖',
+                    body: 'I really appreciate how real, kind, and thoughtful you are, Bonu. Having you in my life genuinely makes me happy.',
+                },
+            ];
+
+            const viewer = document.getElementById('open-when-viewer');
+            const titleEl = document.getElementById('open-when-title');
+            const bodyEl = document.getElementById('open-when-body');
+            const closeBtn = document.getElementById('btn-close-open-when');
+
+            document.querySelectorAll('.open-when-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-open-when'));
+                    const note = notes[idx];
+                    if (!note || !viewer || !titleEl || !bodyEl) return;
+                    titleEl.textContent = note.title;
+                    bodyEl.textContent = note.body;
+                    viewer.classList.remove('hidden');
+                });
+            });
+
+            if (closeBtn && viewer) {
+                closeBtn.addEventListener('click', () => viewer.classList.add('hidden'));
+            }
+        }
+
+        /* -------------------------------------------------------------------------
+           STEP 4: Pitch-Black Finale ("Idku — Our Bubu") + Fireworks, Hugs,
+                   Falling "Muahh 💋" Rain & Starry Wishing Sky
+        ------------------------------------------------------------------------- */
+        function initStep4Finale() {
+            const stage = document.getElementById('step-4');
+            const imgEl = document.getElementById('idku-bubu-img');
+            const hugBtn = document.getElementById('btn-send-hug');
+            const hugDisplay = document.getElementById('hug-counter-display');
+            const burstBtn = document.getElementById('btn-burst-fireworks');
+            const kissArena = document.getElementById('kiss-rain-arena');
+            const kissScoreEl = document.getElementById('kiss-rain-score');
+            const wishInput = document.getElementById('wish-input');
+            const launchWishBtn = document.getElementById('btn-launch-wish');
+            const wishesArea = document.getElementById('wishes-sky-area');
+            const fwCanvas = document.getElementById('fireworks-canvas');
+
+            if (imgEl) {
+                imgEl.addEventListener('error', () => {
+                    const fallbackSvg = encodeURIComponent(`
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                            <rect width="240" height="240" fill="#140d14"/>
+                            <circle cx="120" cy="120" r="76" fill="#261725" stroke="#D47A8A" stroke-width="3"/>
+                            <text x="120" y="112" text-anchor="middle" fill="#FDE8EC" font-family="sans-serif" font-size="22" font-weight="bold">Idku</text>
+                            <text x="120" y="142" text-anchor="middle" fill="#F497A8" font-family="sans-serif" font-size="15">Our Bubu 💖</text>
+                        </svg>
+                    `);
+                    imgEl.src = `data:image/svg+xml;charset=utf-8,${fallbackSvg}`;
+                });
+            }
+
+            let particles = [];
+            let fwAnimId = null;
+            let kissIntervalId = null;
+            let kissCaught = 0;
+
+            function spawnFireworkBurst() {
+                if (!fwCanvas || !stage || !stage.classList.contains('is-active')) return;
+                const rect = stage.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                fwCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+                fwCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+
+                const cx = (0.18 + Math.random() * 0.64) * rect.width;
+                const cy = (0.12 + Math.random() * 0.42) * rect.height;
+                const colors = ['#F497A8', '#FDE68A', '#FBCFE8', '#FDA4AF', '#FFFFFF'];
+
+                for (let i = 0; i < 24; i++) {
+                    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+                    const speed = 1.4 + Math.random() * 2.8;
+                    particles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        radius: 2 + Math.random() * 2,
+                        color: colors[i % colors.length],
+                    });
+                }
+            }
+
+            function renderFireworks() {
+                if (!fwCanvas || !stage || !stage.classList.contains('is-active')) {
+                    fwAnimId = null;
+                    return;
+                }
+                const ctx = fwCanvas.getContext('2d');
+                if (!ctx) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, fwCanvas.width / dpr, fwCanvas.height / dpr);
+
+                particles = particles.filter((p) => p.alpha > 0.02);
+                particles.forEach((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.035;
+                    p.alpha *= 0.965;
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                fwAnimId = requestAnimationFrame(renderFireworks);
+            }
+
+            function spawnFallingKiss() {
+                if (!kissArena || !kissArena.isConnected || !stage || !stage.classList.contains('is-active')) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '💋';
+                btn.setAttribute('aria-label', 'Catch falling Muahh kiss');
+
+                const arenaW = Math.max(120, kissArena.clientWidth || 300);
+                const leftPx = Math.round(10 + Math.random() * Math.max(10, arenaW - 58));
+                const fallMs = 2600 + Math.random() * 1200;
+
+                btn.style.cssText = `
+                    position: absolute;
+                    top: -28px;
+                    left: ${leftPx}px;
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 9999px;
+                    background: rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(251, 207, 232, 0.35);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.25rem;
+                    cursor: pointer;
+                    animation: fallKiss ${fallMs}ms linear forwards;
+                    will-change: transform, opacity;
+                `;
+
+                btn.addEventListener('pointerdown', (e) => {
+                    if (e && e.cancelable) e.preventDefault();
+                    if (btn.dataset.caught === '1') return;
+                    btn.dataset.caught = '1';
+                    kissCaught += 1;
+                    if (kissScoreEl) kissScoreEl.textContent = `Caught: ${kissCaught} 💋`;
+                    btn.remove();
+                });
+
+                kissArena.appendChild(btn);
+                setTimeout(() => {
+                    if (btn.isConnected) btn.remove();
+                }, fallMs + 100);
+            }
+
+            onEnterStep4Callback = () => {
+                spawnFireworkBurst();
+                setTimeout(spawnFireworkBurst, 350);
+                if (!fwAnimId) fwAnimId = requestAnimationFrame(renderFireworks);
+
+                if (kissIntervalId) clearInterval(kissIntervalId);
+                spawnFallingKiss();
+                kissIntervalId = setInterval(spawnFallingKiss, 780);
+            };
+
+            onLeaveStep4Callback = () => {
+                particles = [];
+                if (fwAnimId) {
+                    cancelAnimationFrame(fwAnimId);
+                    fwAnimId = null;
+                }
+                if (kissIntervalId) {
+                    clearInterval(kissIntervalId);
+                    kissIntervalId = null;
+                }
+            };
+
+            if (burstBtn) burstBtn.addEventListener('click', spawnFireworkBurst);
+
+            let hugs = 0;
+            if (hugBtn && hugDisplay) {
+                hugBtn.addEventListener('click', () => {
+                    hugs += 1;
+                    hugDisplay.textContent = `${hugs} Giant ${hugs === 1 ? 'Hug' : 'Hugs'} & Muahh 💋`;
+                    spawnFireworkBurst();
+                });
+            }
+
+            function launchWish() {
+                if (!wishInput || !wishesArea) return;
+                const text = wishInput.value.trim();
+                if (!text) return;
+
+                const pill = document.createElement('div');
+                pill.className = 'wish-float-item absolute bottom-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-rose-200/30 text-xs sm:text-sm text-white font-medium max-w-[85%] truncate';
+                const maxLeft = Math.max(8, (wishesArea.clientWidth || 260) - 180);
+                pill.style.left = `${Math.round(8 + Math.random() * maxLeft)}px`;
+                pill.textContent = `✨ ${text} • Muahh 💋`;
+
+                wishesArea.appendChild(pill);
+                wishInput.value = '';
+                setTimeout(() => pill.remove(), 3650);
+            }
+
+            if (launchWishBtn) launchWishBtn.addEventListener('click', launchWish);
+            if (wishInput) {
+                wishInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        launchWish();
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
